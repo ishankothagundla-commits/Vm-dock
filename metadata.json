@@ -1,0 +1,6 @@
+{
+  "name": "DroidDock",
+  "description": "APK & ISO Virtual Machine workbench with drag-and-drop inspection, QEMU launch scripts, adaptive device viewport, and live Logcat viewer",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
