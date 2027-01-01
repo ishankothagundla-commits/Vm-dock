@@ -2,6 +2,13 @@
 
 **DroidDock** is a native Android developer workbench (Kotlin + Jetpack Compose + Material 3) for inspecting Android `.apk` archives, parsing OS `.iso` boot descriptors (including Windows 11 and Linux images), managing persistent Virtual Machine profiles, generating ready-to-paste **Termux QEMU** scripts, and streaming live Android **Logcat** output.
 
+## Downloads
+- **Android (`.apk`)**:
+  - Push this repo to GitHub and open the **Actions** tab → **Build Android APK** → download the **`DroidDock-Android-APK`** artifact (`app-debug.apk`).
+  - Or download the compiled APK directly from AI Studio's settings menu.
+- **Apple / iPhone (`.ipa`)**:
+  - Not available. DroidDock is a native Android app (Kotlin/Jetpack Compose) built around Android-only features (Termux scripts, APK inspection, and Logcat). Building an iOS `.ipa` requires a separate Swift/Xcode project on macOS. For running OS images on iPhone/iPad, use **UTM** from the App Store.
+
 ## Key Features
 
 ### 1. Virtual Machine & ISO Manager (`VMs`)
