@@ -1,12 +1,16 @@
-name: Build Android APK
+name: Build & Publish Release Asset
 
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-debug-apk:
+  release-apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -39,7 +43,7 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Build Debug APK
+      - name: Build Android APK
         run: |
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew
@@ -47,10 +51,20 @@ jobs:
           else
             gradle :app:assembleDebug --no-daemon
           fi
+          cp app/build/outputs/apk/debug/app-debug.apk DroidDock-v1.0.apk
 
-      - name: Upload Downloadable APK Artifact
-        uses: actions/upload-artifact@v4
+      - name: Publish GitHub Release v1.0 with APK Asset
+        uses: softprops/action-gh-release@v2
         with:
-          name: DroidDock-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          tag_name: v1.0
+          name: DroidDock v1.0
+          make_latest: "true"
+          body: |
+            Download **`DroidDock-v1.0.apk`** from **Assets** below to install on Android (7.0+).
+
+            - Open **VMs** to import Windows 11 / Linux `.iso` files and generate Termux QEMU scripts.
+            - Includes real APK archive inspector, adaptive device viewport, and live Logcat viewer.
+            - Note: iOS (`.ipa`) is not available because DroidDock is a native Android app.
+          files: DroidDock-v1.0.apk
+          draft: false
+          prerelease: false
