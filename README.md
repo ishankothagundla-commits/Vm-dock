@@ -4,9 +4,12 @@
 
 ## Downloads (v1.0)
 
+> **On Mobile (GitHub App / Browser):** Open your repository → scroll down below the file list (or switch to the **Code** tab) → tap **Releases** → **`DroidDock v1.0`** → tap **Assets** → **`DroidDock-v1.0.apk`**.
+> *(If `v1.0` is not listed yet, tap the **Actions** tab → **Build & Publish Release Asset** to check or run the build.)*
+
 | Platform | Asset | Where to download |
 | --- | --- | --- |
-| **Android** (7.0+) | `DroidDock-v1.0.apk` | Open the **Releases** tab on the right side of GitHub → **`v1.0`** → **Assets** → **`DroidDock-v1.0.apk`** |
+| **Android** (7.0+) | `DroidDock-v1.0.apk` | **Releases** → **`v1.0`** → **Assets** → **`DroidDock-v1.0.apk`** |
 | **Apple / iPhone** | Not available | DroidDock is a native Android app (Kotlin/Jetpack Compose, Termux, APK tools, Logcat). iOS requires a separate Xcode/macOS project; use **UTM** on iPhone/iPad. |
 
 The **`DroidDock-v1.0.apk`** release asset is built and attached automatically by `.github/workflows/build-android.yml` on push to `main` / `master` or any `v*` tag. (You can also download the APK manually from AI Studio's settings menu and attach it under **Releases → Edit → Assets**.)
