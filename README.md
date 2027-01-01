@@ -70,3 +70,21 @@
    ```bash
    adb install -r app/build/outputs/apk/debug/app-debug.apk
    ```
+
+## Installing the APK from Termux
+After downloading `app-debug.apk` to your device's **Download** folder:
+
+### Option A — Standard Android Installer (No Root / No ADB)
+```bash
+termux-setup-storage
+termux-open ~/storage/downloads/app-debug.apk
+```
+
+### Option B — Direct Install via Termux Wireless ADB
+```bash
+pkg install -y android-tools
+adb pair localhost:<PAIR_PORT> <PAIR_CODE>
+adb connect localhost:<CONNECT_PORT>
+adb install -r ~/storage/downloads/app-debug.apk
+```
+
